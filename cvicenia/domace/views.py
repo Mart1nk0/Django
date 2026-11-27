@@ -45,3 +45,5 @@ def du3_teplota(request):
         'vysledok': vysledok,
         'jednotka': jednotka
     })
+
+

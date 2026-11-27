@@ -1,0 +1,20 @@
+{% extends "ulohy/base.html" %}
+{% block titulok %}Súčet{% endblock %}
+
+{% block obsah %}
+<h1>Súčet dvoch čísel</h1>
+
+<form method="post" class="mb-4">
+    {% csrf_token %} 
+    <input type="number" name="a" required> + 
+    <input type="number" name="b" required>
+    <button type="submit" class="btn btn-primary">Vypočítať</button>
+</form>
+
+{% if vysledok is not None %} 
+   <div class="alert alert-success d-inline-block shadow-sm" role="alert">
+        <strong>Výsledok:</strong> <span class="fs-5">{{ vysledok }}</span>
+   </div>
+{% endif %}
+
+{% endblock %}

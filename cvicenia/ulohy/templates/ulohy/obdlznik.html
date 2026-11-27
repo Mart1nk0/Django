@@ -1,0 +1,26 @@
+{% extends "ulohy/base.html" %}
+{% block titulok %}Obdĺžnik{% endblock %}
+
+{% block obsah %}
+<h1>Výpočet obsahu a obvodu obdĺžnika</h1>
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+    <div class="mb-2">
+        <label for="id_a" class="form-label">Zadaj dĺžku strany a:</label>
+        <input type="number" id="id_a" name="a" step="any" class="form-control d-inline-block w-auto" required>
+    </div>
+    <div class="mb-3">
+        <label for="id_b" class="form-label">Zadaj dĺžku strany b:</label>
+        <input type="number" id="id_b" name="b" step="any" class="form-control d-inline-block w-auto" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Vypočítať</button>
+</form>
+
+{% if obsah is not None and obvod is not None %}
+    <div class="alert alert-success d-inline-block shadow-sm" role="alert">
+        <div><strong>Obsah:</strong> <span class="fs-5">{{ obsah }}</span></div>
+        <div><strong>Obvod:</strong> <span class="fs-5">{{ obvod }}</span></div>
+    </div>
+{% endif %}
+{% endblock %}

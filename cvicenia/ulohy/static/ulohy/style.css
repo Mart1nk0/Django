@@ -1,0 +1,9 @@
+body {
+    background-color: blanchedalmond;
+    font-family: verdana, geneva, tahoma, sans-serif;
+}
+
+h1 {
+    color: rgb(139, 139, 249);
+    border-bottom: 3px solid darkblue;
+}

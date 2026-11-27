@@ -1,0 +1,36 @@
+{% extends "ulohy/base.html" %}
+{% block titulok %}Kalkulačka{% endblock %}
+
+{% block obsah %}
+<h1>Kalkulačka</h1>
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <input type="number" name="a" value="{{ a|default:'' }}" step="any" class="form-control w-auto" required>
+
+        <select name="operacia" class="form-select w-auto">
+            <option value="+" {% if operacia == "+" %}selected{% endif %}>+</option>
+            <option value="-" {% if operacia == "-" %}selected{% endif %}>-</option>
+            <option value="*" {% if operacia == "*" %}selected{% endif %}>*</option>
+            <option value="/" {% if operacia == "/" %}selected{% endif %}>/</option>
+        </select>
+
+        <input type="number" name="b" value="{{ b|default:'' }}" step="any" class="form-control w-auto" required>
+
+        <button type="submit" class="btn btn-primary">Vypočítať</button>
+    </div>
+</form>
+
+{% if chyba %}
+    <div class="alert alert-danger d-inline-block shadow-sm" role="alert">
+        {{ chyba }}
+    </div>
+{% endif %}
+
+{% if vysledok is not None %}
+    <div class="alert alert-success d-inline-block shadow-sm" role="alert">
+        <strong>Výsledok:</strong> <span class="fs-5">{{ vysledok }}</span>
+    </div>
+{% endif %}
+{% endblock %}
