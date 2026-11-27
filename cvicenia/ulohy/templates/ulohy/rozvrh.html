@@ -1,18 +1,28 @@
 {% extends 'ulohy/base.html' %}
+
 {% block titulok %}Rozvrh{% endblock %}
+
 {% block obsah %}
+  <h1>{{ den }}</h1>
 
-
-<h1>{{den}}</h1>
-<table border="1">
-    <tr><th>Hodina</th><th>Predmet</th></tr>
-    {%for h in hodiny%}
+  <table class="table table-dark table-striped">
+    <thead>
+      <tr>
+        <th>Hodina</th>
+        <th>Predmet</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for h in hodiny %}
         <tr>
-            <td>{{ h.cislo }}.</td>
-            <td>{{ h.predmet }}.</td>
+          <td>{{ h.cislo }}.</td>
+          <td>{{ h.predmet }}</td>
         </tr>
-    {% endfor %}
-    </table>
-
-
+      {% empty %}
+        <tr>
+          <td colspan="2">Žiadne hodiny pre tento deň.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
 {% endblock %}
