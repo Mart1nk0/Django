@@ -1,27 +1,36 @@
+{% extends 'domace/base.html' %}
 
+{% block titulok %}Prevod teploty{% endblock %}
 
-    <h1>Prevod teploty</h1>
+{% block obsah %}
 
-    <form method="POST">
-        {% csrf_token %}
+<h1>Prevod teploty</h1>
 
-        <label>Teplota:</label>
-        <input type="number" step="any" name="teplota" required>
+<form method="POST">
+    {% csrf_token %}
 
-        <br><br>
+    <div class="mb-3">
+        <label class="form-label">Teplota:</label>
+        <input type="number" step="any" name="teplota" class="form-control" required>
+    </div>
 
-        <label>Smer prevodu:</label>
-
-        <select name="smer">
+    <div class="mb-3">
+        <label class="form-label">Smer prevodu:</label>
+        <select name="smer" class="form-select">
             <option value="c_to_f">°C → °F</option>
             <option value="f_to_c">°F → °C</option>
         </select>
+    </div>
 
-        <br><br>
+    <button type="submit" class="btn btn-primary">
+        Vypočítať
+    </button>
+</form>
 
-        <button type="submit">Vypočítať</button>
-    </form>
+{% if vysledok != None %}
+    <div class="alert alert-success mt-3">
+        Výsledok: {{ vysledok }} {{ jednotka }}
+    </div>
+{% endif %}
 
-    {% if vysledok != None %}
-        <h2>Výsledok: {{ vysledok }} {{ jednotka }}</h2>
-    {% endif %}
+{% endblock %}

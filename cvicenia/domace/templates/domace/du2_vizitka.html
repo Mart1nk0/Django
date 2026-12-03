@@ -1,21 +1,33 @@
+{% extends 'domace/base.html' %}
 
-    <h1>Moja vizitka</h1>
+{% block titulok %}Moja vizitka{% endblock %}
 
-    <p>Meno: {{ vizitka.meno }}</p>
-    <p>Trieda: {{ vizitka.trieda }}</p>
-    <p>Vek: {{ vizitka.vek }}</p>
+{% block obsah %}
+
+<h1 class="mb-4">Moja vizitka</h1>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <p class="mb-2"><strong>Meno:</strong> {{ vizitka.meno }}</p>
+    <p class="mb-2"><strong>Trieda:</strong> {{ vizitka.trieda }}</p>
+    <p class="mb-3"><strong>Vek:</strong> {{ vizitka.vek }}</p>
 
     {% if vizitka.vek >= 18 %}
-        <p>Som plnoletý.</p>
+      <span class="badge bg-success">Som plnoletý</span>
     {% else %}
-        <p>Nie som plnoletý.</p>
+      <span class="badge bg-secondary">Nie som plnoletý</span>
     {% endif %}
+  </div>
+</div>
 
-    <h2>Obľúbené predmety</h2>
+<h2>Obľúbené predmety</h2>
 
-    <ol>
-        {% for predmet in vizitka.predmety %}
-            <li>{{ predmet }}</li>
-        {% endfor %}
-    </ol>
+<ol class="list-group list-group-numbered">
+  {% for predmet in vizitka.predmety %}
+    <li class="list-group-item">{{ predmet }}</li>
+  {% empty %}
+    <li class="list-group-item text-muted">Žiadne obľúbené predmety.</li>
+  {% endfor %}
+</ol>
 
+{% endblock %}

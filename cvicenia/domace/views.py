@@ -1,6 +1,9 @@
 from django.shortcuts import render, HttpResponse
 
 
+def du_index(request):
+    return render(request, 'domace/du_index.html')
+
 def domace(request):
     kontex = {
         "Moje domace ulohy"

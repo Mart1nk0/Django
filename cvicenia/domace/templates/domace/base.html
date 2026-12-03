@@ -1,0 +1,47 @@
+{% load static %}
+<!doctype html>
+<html lang="sk" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulok %}Domáce úlohy{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-dark text-light min-vh-100">
+  <nav class="navbar navbar-expand-lg bg-black border-bottom border-secondary mb-4" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="{% url 'du_index' %}">
+        <i class="bi bi-code-square text-info me-1"></i>
+        Moje úlohy
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Zobraziť menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <div class="navbar-nav">
+          <a class="nav-link" href="{% url 'du_index' %}">
+            <i class="bi bi-house-door me-1"></i> Domáce úlohy
+          </a>
+          <a class="nav-link" href="{% url 'du2_vizitka' %}">
+            <i class="bi bi-person-badge me-1"></i> DU2 – Vizitka
+          </a>
+          <a class="nav-link" href="{% url 'du3_teplota' %}">
+            <i class="bi bi-thermometer-half me-1"></i> DU3 – Prevod teploty
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-3">
+    <div class="p-4 rounded-4 bg-body-tertiary border border-secondary-subtle shadow-sm">
+      {% block obsah %}{% endblock %}
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
