@@ -2,35 +2,52 @@
 {% block titulok %}Kalkulačka{% endblock %}
 
 {% block obsah %}
-<h1>Kalkulačka</h1>
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4 text-center">Kalkulačka</h1>
 
-<form method="post" class="mb-4">
-    {% csrf_token %}
-    <div class="d-flex flex-wrap align-items-center gap-2">
-        <input type="number" name="a" value="{{ a|default:'' }}" step="any" class="form-control w-auto" required>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-2 align-items-center mb-3">
+                        <div class="col-sm-4">
+                            <input type="number" name="a" value="{{ a }}" step="any" class="form-control" placeholder="Číslo A" required>
+                        </div>
 
-        <select name="operacia" class="form-select w-auto">
-            <option value="+" {% if operacia == "+" %}selected{% endif %}>+</option>
-            <option value="-" {% if operacia == "-" %}selected{% endif %}>-</option>
-            <option value="*" {% if operacia == "*" %}selected{% endif %}>*</option>
-            <option value="/" {% if operacia == "/" %}selected{% endif %}>/</option>
-        </select>
+                        <div class="col-sm-4">
+                            <select name="operacia" class="form-select text-center fw-semibold">
+                                <option value="+" {% if operacia == "+" %}selected{% endif %}>+</option>
+                                <option value="-" {% if operacia == "-" %}selected{% endif %}>-</option>
+                                <option value="*" {% if operacia == "*" %}selected{% endif %}>*</option>
+                                <option value="/" {% if operacia == "/" %}selected{% endif %}>/</option>
+                                <option value="//" {% if operacia == "//" %}selected{% endif %}>//</option>
+                                <option value="%" {% if operacia == "%" %}selected{% endif %}>%</option>
+                            </select>
+                        </div>
 
-        <input type="number" name="b" value="{{ b|default:'' }}" step="any" class="form-control w-auto" required>
+                        <div class="col-sm-4">
+                            <input type="number" name="b" value="{{ b }}" step="any" class="form-control" placeholder="Číslo B" required>
+                        </div>
+                    </div>
 
-        <button type="submit" class="btn btn-primary">Vypočítať</button>
+                    <button type="submit" class="btn btn-primary w-100">Vypočítať</button>
+                </form>
+
+                {% if chyba %}
+                <div class="alert alert-danger mt-3 mb-0 text-center" role="alert">
+                    {{ chyba }}
+                </div>
+                {% endif %}
+
+                {% if vysledok is not None %}
+                <div class="alert alert-success mt-3 mb-0 d-flex justify-content-between align-items-center" role="alert">
+                    <span>Výsledok:</span>
+                    <strong class="fs-5">{{ vysledok }}</strong>
+                </div>
+                {% endif %}
+            </div>
+        </div>
     </div>
-</form>
-
-{% if chyba %}
-    <div class="alert alert-danger d-inline-block shadow-sm" role="alert">
-        {{ chyba }}
-    </div>
-{% endif %}
-
-{% if vysledok is not None %}
-    <div class="alert alert-success d-inline-block shadow-sm" role="alert">
-        <strong>Výsledok:</strong> <span class="fs-5">{{ vysledok }}</span>
-    </div>
-{% endif %}
+</div>
 {% endblock %}

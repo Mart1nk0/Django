@@ -1,0 +1,47 @@
+{% extends "ulohy/base.html" %}
+{% block titulok %}BMI kalkulačka{% endblock %}
+
+{% block obsah %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4 text-center">BMI kalkulačka</h1>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-2 mb-3">
+                        <div class="col-sm-6">
+                            <label class="form-label">Hmotnosť (kg)</label>
+                            <input type="number" name="hmotnost" value="{{ hmotnost }}" step="any" min="1" class="form-control" required>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label class="form-label">Výška (cm)</label>
+                            <input type="number" name="vyska" value="{{ vyska }}" step="any" min="1" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Vypočítať BMI</button>
+                </form>
+
+                {% if chyba %}
+                <div class="alert alert-danger mt-3 mb-0 text-center" role="alert">
+                    {{ chyba }}
+                </div>
+                {% endif %}
+
+                {% if bmi is not None %}
+                <div class="alert alert-success mt-3 mb-0" role="alert">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>Tvoje BMI:</span>
+                        <strong class="fs-5">{{ bmi }}</strong>
+                    </div>
+                    <div class="mt-1">Kategória: <strong>{{ kategoria }}</strong></div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}v

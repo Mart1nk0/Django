@@ -1,0 +1,37 @@
+{% extends "ulohy/base.html" %}
+{% block titulok %}Prevod času{% endblock %}
+
+{% block obsah %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4 text-center">Prevod času</h1>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Počet sekúnd</label>
+                        <input type="number" name="sekundy" value="{{ sekundy }}" min="0" step="1" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Previesť</button>
+                </form>
+
+                {% if chyba %}
+                <div class="alert alert-danger mt-3 mb-0 text-center" role="alert">
+                    {{ chyba }}
+                </div>
+                {% endif %}
+
+                {% if vysledok %}
+                <div class="alert alert-success mt-3 mb-0 d-flex justify-content-between align-items-center" role="alert">
+                    <span>Výsledok:</span>
+                    <strong class="fs-5">{{ vysledok }}</strong>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

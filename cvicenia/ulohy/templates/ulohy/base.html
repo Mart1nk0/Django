@@ -7,6 +7,7 @@
   <title>{% block titulok %}Cvičenia{% endblock %}</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  
   <link href="{% static 'ulohy/style.css' %}" rel="stylesheet">
 </head>
 <body>
@@ -24,11 +25,12 @@
           <a class="nav-link" href="{% url 'pozdrav' %}">Pozdrav</a>
           <a class="nav-link" href="{% url 'sucet' %}"><i class="bi bi-plus-slash-minus"></i> Súčet</a>
           <a class="nav-link" href="{% url 'obdlznik' %}">Obdĺžnik</a>
-          <a class="nav-link" href="{% url 'kalkulacka' %}">Kalkulačka</a>
+           <a class="nav-link" href="{% url 'kalkulacka' %}"><i class="bi bi-calculator"></i> Kalkulačka</a>
           <a class="nav-link" href="{% url 'o_mne' %}">O mne</a>
           <a class="nav-link" href="{% url 'vek' %}">Vek</a>
           <a class="nav-link" href="{% url 'rozvrh' %}">Rozvrh</a>
-          
+          <a class="nav-link" href="{% url 'bmi' %}"><i class="bi bi-heart-pulse"></i> BMI</a>
+          <a class="nav-link" href="{% url 'cas' %}"><i class="bi bi-clock"></i> Čas</a>
         </div>
       </div>
     </div>
